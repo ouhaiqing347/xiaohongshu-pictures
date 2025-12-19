@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>小红书笔记图片生成器</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- 顶部导航 -->
+        <header class="header">
+            <h1>小红书笔记图片生成器</h1>
+            <div class="api-key-section">
+                <div class="api-key-input-group">
+                    <input type="password" id="apiKeyInput" placeholder="请输入API密钥">
+                    <button id="saveApiKeyBtn" class="btn btn-primary">保存</button>
+                    <button id="clearApiKeyBtn" class="btn btn-secondary">清除</button>
+                </div>
+                <div class="api-key-status">
+                    <span id="apiKeyStatus">未设置API密钥</span>
+                </div>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <!-- 需求区 -->
+            <section class="requirement-section">
+                <h2>输入区</h2>
+
+                <div class="form-group">
+                    <label for="promptInput">请输入您的生图提示词</label>
+                    <div class="prompt-input-group">
+                        <textarea id="promptInput" placeholder="请输入图片生成提示词..." rows="4"></textarea>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="qualitySelect">图片质量</label>
+                        <select id="qualitySelect">
+                            <option value="1K">1K（标准）</option>
+                            <option value="2K" selected>2K（推荐）</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="aspectRatioSelect">图片比例</label>
+                        <select id="aspectRatioSelect">
+                            <option value="3:4" selected>3:4（小红书标准）</option>
+                            <option value="1:1">1:1</option>
+                            <option value="4:3">4:3</option>
+                            <option value="9:16">9:16</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="formatSelect">图片格式</label>
+                        <select id="formatSelect">
+                            <option value="jpg" selected>JPG</option>
+                            <option value="png">PNG</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button id="generateBtn" class="btn btn-primary btn-large">
+                    生成图片
+                </button>
+            </section>
+
+            <!-- 生图区 -->
+            <section class="generation-section">
+                <h2>生图区</h2>
+
+                <!-- 生成状态区域 -->
+                <div id="generationArea" class="generation-area">
+                    <div id="placeholderMessage" class="placeholder-message">
+                        请输入提示词并点击生成按钮
+                    </div>
+
+                    <!-- 进度条 -->
+                    <div id="progressContainer" class="progress-container" style="display: none;">
+                        <div class="progress-bar">
+                            <div id="progressFill" class="progress-fill"></div>
+                        </div>
+                        <p class="progress-text">图片正在努力生成中，请勿刷新或关闭页面...</p>
+                        <p id="progressStatus" class="progress-status"></p>
+                    </div>
+
+                    <!-- 生成结果显示 -->
+                    <div id="resultContainer" class="result-container" style="display: none;">
+                        <div class="result-image">
+                            <img id="generatedImage" src="" alt="生成的图片">
+                        </div>
+                        <div class="result-actions">
+                            <button id="downloadBtn" class="btn btn-success">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                    <polyline points="7,10 12,15 17,10"></polyline>
+                                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                                </svg>
+                                下载图片
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 历史记录 -->
+                <div class="history-section">
+                    <h3>历史记录</h3>
+                    <div id="historyList" class="history-list">
+                        <!-- 历史记录将动态添加到这里 -->
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- 图片预览模态框 -->
+    <div id="imageModal" class="image-modal">
+        <div class="modal-content">
+            <img id="modalImage" src="" alt="预览图片">
+            <button class="modal-close" id="modalClose">×</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
